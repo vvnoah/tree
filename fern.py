@@ -67,8 +67,9 @@ def fingerprint(text):
     return torch.tensor(meaning.encode(text, normalize_embeddings=True))
 
 
-def talk(text):
-    """Let the local chat model say something back, word by word. Quiet if it isn't running."""
+def reply(text):
+    """Ask the local chat model to say something back; yields the answer piece by piece.
+    Yields nothing if Ollama isn't running."""
     nests = ", ".join(n["name"] for n in data["nests"]) or "nog geen"
     body = json.dumps({
         "model": TALK_MODEL, "stream": True, "keep_alive": "30m",   # stay loaded between thoughts
@@ -78,13 +79,21 @@ def talk(text):
     req = urllib.request.Request(TALK_URL, body, {"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=180) as answer:   # first load can take a minute
-            print(GREEN + "  Fern: " + END, end="", flush=True)
-            for line in answer:
-                piece = json.loads(line)
-                print(piece.get("message", {}).get("content", "").replace("\n", " "), end="", flush=True)
-            print()
+            for line in answer:                                     # one JSON line per piece of text
+                yield json.loads(line).get("message", {}).get("content", "").replace("\n", " ")
     except OSError:
-        pass                                                 # no Ollama: Fern only sorts, like before
+        return                                               # no Ollama: Fern only sorts, like before
+
+
+def talk(text):
+    """Print Fern's answer as it comes in (terminal)."""
+    first = True
+    for piece in reply(text):
+        if first:
+            print(GREEN + "  Fern: " + END, end="", flush=True); first = False
+        print(piece, end="", flush=True)
+    if not first:
+        print()
 
 
 def learn():
@@ -142,46 +151,51 @@ def place(twig, model):
     return True
 
 
-print(plant(len(data["twigs"])))
-print(f"Fern — {len(data['twigs'])} twigs, {len(data['nests'])} nesten  {DIM}({FILE}){END}")
-print(DIM + "Typ een gedachte. /nesten  /los  /stop" + END)
-model = learn()
-while True:
-    try:
-        text = input("> ").strip()
-    except (EOFError, KeyboardInterrupt):
-        print(); break
-    if not text:
-        continue
-    if text == "/stop":
-        break
-    if text == "/nesten":
-        for n in data["nests"]:
-            print(f"  {n['name']:<15} {sum(t['nest'] == n['id'] for t in data['twigs'])}")
-        continue
-    if text == "/los":
-        loose = [t for t in data["twigs"] if not t["nest"]]
-        print(DIM + f"  {len(loose)} los" + END)
+def main():
+    print(plant(len(data["twigs"])))
+    print(f"Fern — {len(data['twigs'])} twigs, {len(data['nests'])} nesten  {DIM}({FILE}){END}")
+    print(DIM + "Typ een gedachte. /nesten  /los  /stop" + END)
+    model = learn()
+    while True:
         try:
-            for t in loose:
-                print("  " + t["text"])
-                if place(t, model):
-                    save(); model = learn()
-        except Stop:
-            print(DIM + "  gestopt met plaatsen" + END)
-        except EOFError:
+            text = input("> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print(); break
+        if not text:
+            continue
+        if text == "/stop":
             break
-        continue
-    twig = {"id": os.urandom(4).hex(), "text": text, "when": now(), "nest": None}
-    data["twigs"].append(twig)
-    talk(text)
-    try:
-        changed = place(twig, model)
-    except (Stop, EOFError):                                 # stays a loose twig
-        changed = False
-    save()
-    if changed:
-        model = learn()
-    if len(data["twigs"]) % 5 == 0:
-        print(plant(len(data["twigs"])) + "\n" + DIM + "  er groeit een blad bij" + END)
-print(DIM + f"bewaard in {FILE}" + END)
+        if text == "/nesten":
+            for n in data["nests"]:
+                print(f"  {n['name']:<15} {sum(t['nest'] == n['id'] for t in data['twigs'])}")
+            continue
+        if text == "/los":
+            loose = [t for t in data["twigs"] if not t["nest"]]
+            print(DIM + f"  {len(loose)} los" + END)
+            try:
+                for t in loose:
+                    print("  " + t["text"])
+                    if place(t, model):
+                        save(); model = learn()
+            except Stop:
+                print(DIM + "  gestopt met plaatsen" + END)
+            except EOFError:
+                break
+            continue
+        twig = {"id": os.urandom(4).hex(), "text": text, "when": now(), "nest": None}
+        data["twigs"].append(twig)
+        talk(text)
+        try:
+            changed = place(twig, model)
+        except (Stop, EOFError):                                 # stays a loose twig
+            changed = False
+        save()
+        if changed:
+            model = learn()
+        if len(data["twigs"]) % 5 == 0:
+            print(plant(len(data["twigs"])) + "\n" + DIM + "  er groeit een blad bij" + END)
+    print(DIM + f"bewaard in {FILE}" + END)
+
+
+if __name__ == "__main__":
+    main()

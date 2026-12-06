@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fern</title>
+<style>
+  /* Fern on the phone: same dark green as the fcad pages. One column; the box to type in stays at the bottom. */
+  :root { --bg: #141a17; --ink: #e6e2d6; --mute: #a9b0a8; --leaf: #2e6b3a; --line: #26332c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.45 system-ui, sans-serif;
+         padding: env(safe-area-inset-top) 0 0; }
+  main { max-width: 560px; margin: 0 auto; padding: 12px 14px 120px; }
+  h1 { font-size: 26px; margin: 6px 0 2px; }
+  .sub { color: var(--mute); margin: 0 0 14px; font-size: 15px; }
+  .twig { border-top: 1px solid var(--line); padding: 12px 0; }
+  .me { font-weight: 600; }
+  .fern { color: #b9e4bf; margin: 6px 0 0; }
+  .fern::before { content: "Fern: "; font-weight: 700; color: #7fcf8a; }
+  .nest { color: var(--mute); font-size: 14px; margin-top: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button { font: inherit; font-size: 16px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #3c5a46;
+           background: none; color: var(--ink); cursor: pointer; }
+  button.tip { background: var(--leaf); border-color: var(--leaf); color: #fff; font-weight: 600; }
+  .new { display: flex; gap: 8px; margin-top: 8px; width: 100%; }
+  input, textarea { font: inherit; font-size: 16px; color: var(--ink); background: #1d2520; border: 1px solid #3c5a46;
+                    border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .new input { flex: 1; }
+  form { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line);
+         padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  form div { max-width: 560px; margin: 0 auto; display: flex; gap: 8px; }
+  textarea { flex: 1; resize: none; height: 48px; }
+  form button { background: var(--leaf); border-color: var(--leaf); color: #fff; font-weight: 700; }
+  .wait { color: var(--mute); font-style: italic; }
+  .nests { color: var(--mute); font-size: 14px; }
+  :focus-visible { outline: 3px solid #f5c400; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fern</h1>
+  <p class="sub">Typ een gedachte. Fern zegt iets terug en stelt een nest voor; jij beslist.</p>
+  <p class="nests" id="nests"></p>
+  <div id="open"></div>
+  <div id="list"></div>
+</main>
+<form id="f">
+  <div><textarea id="t" placeholder="Een gedachte…" aria-label="Gedachte"></textarea><button>Stuur</button></div>
+</form>
+<script>
+{
+  const key = new URLSearchParams(location.search).get('k') || '';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const api = (path, body) => fetch(path + '?k=' + encodeURIComponent(key), body ? {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {}).then(r => r.json());
+
+  // the list of nests and earlier twigs
+  function show(s) {
+    $('nests').textContent = s.nests.length ? 'Nesten: ' + s.nests.map(n => `${n.name} (${n.count})`).join(' · ') : 'Nog geen nesten.';
+    $('list').innerHTML = s.twigs.map(t => `<div class="twig"><div class="me">${esc(t.text)}</div>
+      <div class="nest">${t.nest ? '→ ' + esc(t.nest) : 'los'}</div></div>`).join('');
+  }
+
+  // a thought that still waits for your choice: Fern's answer, the suggestion, other nests, or a new name
+  function ask(r, nests) {
+    const names = nests.map(n => n.name).filter(n => n !== r.tip);
+    $('open').innerHTML = `<div class="twig"><div class="me">${esc(r.text)}</div>
+      ${r.fern ? `<p class="fern">${esc(r.fern)}</p>` : ''}
+      <div class="chips">
+        ${r.tip ? `<button class="tip" data-n="${esc(r.tip)}">${esc(r.tip)}</button>` : ''}
+        ${names.map(n => `<button data-n="${esc(n)}">${esc(n)}</button>`).join('')}
+        <button data-n="">los laten</button>
+        <div class="new"><input id="nn" placeholder="Nieuw nest" aria-label="Nieuw nest"><button data-new>Maak</button></div>
+      </div></div>`;
+    $('open').onclick = async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const nest = b.dataset.new !== undefined ? $('nn').value.trim() : b.dataset.n;
+      if (b.dataset.new !== undefined && !nest) return $('nn').focus();
+      $('open').innerHTML = '';
+      show(await api('/api/place', {id: r.id, nest}));
+    };
+  }
+
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const text = $('t').value.trim(); if (!text) return;
+    $('t').value = '';
+    $('open').innerHTML = `<div class="twig"><div class="me">${esc(text)}</div><p class="wait">Fern denkt na…</p></div>`;
+    try { const r = await api('/api/think', {text}); ask({...r, text}, r.nests); show(r); }
+    catch { $('open').innerHTML = '<p class="wait">Fern is niet bereikbaar. Draait fern_web.py nog op de laptop?</p>'; }
+  };
+  $('t').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('f').requestSubmit(); } });
+  api('/api/state').then(show).catch(() => $('nests').textContent = 'Fern is niet bereikbaar.');
+}
+</script>
+</body>
+</html>

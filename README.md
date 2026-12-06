@@ -28,4 +28,8 @@ To let Fern talk back (offline, on this laptop):
 
     ./setup-talk.sh          # installs Ollama in ~/.local (no sudo), downloads gemma3:4b once
 
+Fern on the phone (same Wi-Fi):
+
+    .venv/bin/python fern_web.py   # prints the address to open, with its secret key
+
 Your twigs live in `fern.json` (not in git: they're yours). The fern grows a frond for every 5 twigs.

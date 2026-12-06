@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Fern in the phone's browser, served from the laptop (fern_web.py)
+Same twigs, Tree and model as `ai fern`, only another screen. Python standard library, no framework.
+Phone and laptop on the same Wi-Fi; a secret key in the address (.web-key) keeps others on the network out.
+
 ## 2026-12-06 — Fern talks back, through a small local chat model (Ollama, gemma3:4b)
 I expected an answer like claude/codex; the Tree only sorts. Fern now offers another meaning and one question,
 never a definition: meaning stays mine. Runs offline on the RTX 3060; without Ollama Fern just sorts as before.
