@@ -165,10 +165,15 @@ def ask_model(model, prompt):
     body = json.dumps({"model": model, "stream": False, "keep_alive": "10m",
                        "options": {"temperature": 0.2, "num_ctx": 8192},   # a little room for the code
                        "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": prompt}]}).encode()
-    t = time.time()
-    with urllib.request.urlopen(urllib.request.Request(OLLAMA, body, {"Content-Type": "application/json"}), timeout=600) as r:
-        text = json.load(r)["message"]["content"]
-    return text, time.time() - t
+    # If Fern (or anything else) swaps models on the GPU meanwhile, a request can get lost: wait 3 min, then try once more.
+    for attempt in (1, 2):
+        t = time.time()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(OLLAMA, body, {"Content-Type": "application/json"}), timeout=180) as r:
+                return json.load(r)["message"]["content"], time.time() - t
+        except OSError as e:
+            if attempt == 2:
+                return f"(no answer: {e})", time.time() - t
 
 
 def code_of(answer):
