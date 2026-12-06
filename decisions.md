@@ -3,6 +3,12 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Making my model smarter: context distillation of my workflow, in this order
+1. llama.cpp test (real tool calls, smaller KV cache)  2. gather 50–100 pair lessons  3. first context distillation.
+Teacher with my full context (CLAUDE.md, decisions, code) → student without it learns the same answers: my world in the
+weights, a small fast prompt. Style, conventions, environment go in; changing facts (paths, live branch) stay looked up.
+Teacher: an open model (qwen itself, or a bigger one on a rented GPU); not Claude, whose terms forbid training other models on its output.
+
 ## 2026-12-06 — Hermes Agent + qwen2.5-coder:7b: 0/6, worse than the model alone (2/6)
 qwen writes tool calls out as text ({"name": "write_file", ...}) instead of calling them, so no file got written.
 Hermes also needs 64k context: 30% on CPU, ~2-6 min per task. Agent harnesses need a model with real tool calling.
