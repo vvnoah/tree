@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Pair programming starts: `ai pair` with qwen2.5-coder:7b
+new → qwen drafts (committed), I correct mine.* by hand, done → my fix committed + lessons.jsonl {task, draft, mine}.
+My last 3 lessons go along as examples, so it copies my style right away; answers stream live and stop at 1500 tokens.
+
 ## 2026-12-06 — Local models are not my programmer (yet): codetest says 2 of 6 tasks
 gemma3:4b and qwen2.5-coder:7b both got 6/18 tries right: fine at small clear functions, both missed the real bug
 and the 3-file change. Claude/Codex keep doing the building; a local model is the student for pair programming.
