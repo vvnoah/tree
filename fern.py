@@ -71,13 +71,13 @@ def talk(text):
     """Let the local chat model say something back, word by word. Quiet if it isn't running."""
     nests = ", ".join(n["name"] for n in data["nests"]) or "nog geen"
     body = json.dumps({
-        "model": TALK_MODEL, "stream": True,
+        "model": TALK_MODEL, "stream": True, "keep_alive": "30m",   # stay loaded between thoughts
         "messages": [{"role": "system", "content": TALK_RULES + f" Bestaande nesten: {nests}."},
                      {"role": "user", "content": text}],
     }).encode()
     req = urllib.request.Request(TALK_URL, body, {"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as answer:   # one JSON line per piece of text
+        with urllib.request.urlopen(req, timeout=180) as answer:   # first load can take a minute
             print(GREEN + "  Fern: " + END, end="", flush=True)
             for line in answer:
                 piece = json.loads(line)
