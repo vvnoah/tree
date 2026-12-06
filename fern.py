@@ -19,7 +19,9 @@ os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 from datetime import datetime, timezone
 import torch
 from sentence_transformers import SentenceTransformer
-import logging; logging.getLogger("sentence_transformers").setLevel(logging.ERROR)   # hush "offline mode" notes
+import logging, warnings                                     # hush the "offline mode" notes at start
+for name in ("sentence_transformers", "huggingface_hub", "transformers"): logging.getLogger(name).setLevel(logging.ERROR)
+warnings.filterwarnings("ignore")
 from tree import Tree, GATE_COST
 
 HERE = os.path.dirname(os.path.abspath(__file__))
