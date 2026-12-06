@@ -10,9 +10,8 @@ exec llama-server -m "$GGUF" --alias qwen \
   --host 127.0.0.1 --port 8080 \
   --jinja \
   -c 65536 \
-  -fa on -ctk q8_0 -ctv q8_0 \
-  -ngl 99
+  -fa on -ctk q8_0 -ctv q8_0
 # --jinja        use the model's own chat template: tool calls become real tool calls (not text)
 # -c 65536       64k context, the minimum Hermes accepts
 # -fa on + -ctk/-ctv q8_0   flash attention and a compressed KV cache: ~half the memory for that context
-# -ngl 99        put all layers on the graphics card; if it doesn't fit, lower it (e.g. 24) and the rest uses RAM
+# (no -ngl): llama.cpp itself fits as many layers on the 6 GB card as it can; the rest runs from RAM
