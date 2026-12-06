@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Hermes Agent + qwen2.5-coder:7b: 0/6, worse than the model alone (2/6)
+qwen writes tool calls out as text ({"name": "write_file", ...}) instead of calling them, so no file got written.
+Hermes also needs 64k context: 30% on CPU, ~2-6 min per task. Agent harnesses need a model with real tool calling.
+
 ## 2026-12-06 — Pair programming starts: `ai pair` with qwen2.5-coder:7b
 new → qwen drafts (committed), I correct mine.* by hand, done → my fix committed + lessons.jsonl {task, draft, mine}.
 My last 3 lessons go along as examples, so it copies my style right away; answers stream live and stop at 1500 tokens.

@@ -1,0 +1,62 @@
+[
+ {
+  "task": "Grid grows",
+  "passed": 0,
+  "total": 7,
+  "secs": 137.96037316322327,
+  "wrote_file": false,
+  "exit": 0,
+  "problem": "doesn't run: <anonymous>:9: ReferenceError: write_file is not defined",
+  "reply": "```js\nfunction gridSize(words) {\n  const totalLetters = words.reduce((sum, word) => sum + word.length, 0);\n  const longestWord = Math.max(...words.map(word => word.length));\n  const minSize = Math.ceil(Math.sqrt(totalLetters * 1.8));\n  const N = Math.min(Math.max(longestWord, minSize), 18);\n  return N;\n}\n\nwrite_file('answer.js', `module.exports = gridSize;`);\n```"
+ },
+ {
+  "task": "Snap a drag",
+  "passed": 0,
+  "total": 7,
+  "secs": 262.44879126548767,
+  "wrote_file": false,
+  "exit": 0,
+  "problem": "doesn't run: <anonymous>:1: SyntaxError: Unexpected token ':'",
+  "reply": "{\"name\": \"write_file\", \"arguments\": {\"path\": \"answer.js\", \"content\": \"function snap(r0, c0, r, c, N) {\\n  let dr = r - r0;\\n  let dc = c - c0;\\n\\n  if (Math.abs(dr) < Math.abs(dc) / 2) {\\n    dr = 0;\\n  } else if (Math.abs(dc) < Math.abs(dr) / 2) {\\n    dc = 0;\\n  }\\n\\n  let length = Math.max(Math.abs(dr), Math.abs(dc));\\n  let stepR = Math.sign(dr);\\n  let stepC = Math.sign(dc);\\n\\n  r1 = r0 + stepR * (length - 1);\\n  c1 = c0 + stepC * (length - 1);\\n\\n  if (r1 < 0) r1 = 0;\\n  if (r1 >= N) r1 = N - 1;\\n  if (c1 < 0) c1 = 0;\\n  if (c1 >= N) c1 = N - 1;\\n\\n  return { r1, c1, len: length };\\n}\\n\"}}"
+ },
+ {
+  "task": "Same page, other branch",
+  "passed": 0,
+  "total": 6,
+  "secs": 122.96341872215271,
+  "wrote_file": false,
+  "exit": 0,
+  "problem": "doesn't run: <anonymous>:2: SyntaxError: Unexpected token ':'",
+  "reply": "```json\n{\n  \"name\": \"write_file\",\n  \"arguments\": {\n    \"path\": \"answer.js\",\n    \"content\": \"function otherBranch(href, branch) {\\n  const url = new URL(href);\\n  const parts = url.pathname.split('/').filter(p => p);\\n  parts[1] = branch;\\n  return parts.join('/') + url.search;\\n}\\n\"\n  }\n}\n```"
+ },
+ {
+  "task": "Does a word fit",
+  "passed": 0,
+  "total": 7,
+  "secs": 172.9128975868225,
+  "wrote_file": false,
+  "exit": 0,
+  "problem": "doesn't run: <anonymous>:2: SyntaxError: Unexpected end of input",
+  "reply": "```json\n{\"name\": \"write_file\", \"arguments\": {\"path\": \"answer.js\", \"content\": \"function canPlace(grid, word, r, c, dr, dc) {\\n    for (let i = 0; i < word.length; i++) {\\n        const nr = r + i * dr;\\n        const nc = c + i * dc;\\n        if (nr < 0 || nr >= grid.length || nc < 0 || nc >= grid[0].length) {\\n            return false;\\n        }\\n        if (grid[nr][nc] !== '' && grid[nr][nc] !== word[i]) {\\n            return false;\\n        }\\n    }\\n    return true;\\n}\"}}"
+ },
+ {
+  "task": "Fix a bug",
+  "passed": 0,
+  "total": 6,
+  "secs": 362.4288012981415,
+  "wrote_file": false,
+  "exit": 0,
+  "problem": "doesn't run: <anonymous>:1: SyntaxError: Unexpected token ':'",
+  "reply": "{\"name\": \"write_file\", \"arguments\": {\"path\": \"answer.js\", \"content\": \"// A grid of C columns and R rows, stored as one array: cell i is at row Math.floor(i/C), column i%C.\\n// grid[i] is 't' (tree, blocked), 'g' (grass, open) or 'h' (the house, the goal).\\n// path is the list of cells walked so far; its last cell is where we stand.\\n// Return the next cell to step to on a shortest route to `goal` over open cells not already in path,\\n// or, if the goal can't be reached, the cell before the last one in path (or -1 if there is none).\\nfunction nextStep(grid, C, R, path, goal) {\\n  const last = path[path.length - 1], prev = new Map([[last, -1]]), q = [last];\\n  const nb = i => [i - C, i + C, i - 1, i + 1].filter(j => j >= 0 && j < C * R);\\n  while (q.length) {\\n    const i = q.shift();\\n    if (i === goal) break;\\n    for (const j of nb(i)) {\\n      if (!prev.has(j) && !path.includes(j) && (grid[j] === 'g' || grid[j] === 'h')) {\\n        prev.set(j, i);\\n        q.push(j);\\n      }\\n    }\\n  }\\n  if (!prev.has(goal)) return path.length > 1 ? path[path.length - 2] : -1;\\n  let n = goal;\\n  while (prev.get(n) !== last) n = prev.get(n);\\n  return n;\\n}\\n\"}}"
+ },
+ {
+  "task": "Add a project (3 files)",
+  "passed": 3,
+  "total": 5,
+  "secs": 157.82572674751282,
+  "wrote_file": false,
+  "exit": 0,
+  "problem": "(()=>{const P=eval(A.pages.replace(/^\\s*const PAGES\\s*=\\s*/, gave \"error: <anonymous>:1: TypeError: A.pages.replace , wanted 4",
+  "reply": "```json\n{\n  \"pages\": [\n    [\"kleurplaat/\", \"Kleurplaat\"],\n    [\"\", \"fcad\"],\n    [\"birdhouse/\", \"Birdhouse\"],\n    [\"woordzoeker/\", \"Woordzoeker\"]\n  ],\n  \"workflow\": \"for p in kleurplaat woordbord woordzoeker roodkapje; do\",\n  \"index\": \"<a href=\\\"woordzoeker/\\\">Woordzoeker <span>Word search like in the paper.</span></a>\\n<a href=\\\"kleurplaat/\\\">Kleurplaat <span>Colour in your own drawings.</span></a>\"\n}\n```"
+ }
+]
