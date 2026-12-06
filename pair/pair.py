@@ -71,6 +71,8 @@ def new(task, files):
     open(os.path.join(d, "task.md"), "w").write(f"# {task}\n\nlang: {lang}\nfiles: {', '.join(files) or '-'}\n")
     for f in (f"draft.{ext}", f"mine.{ext}"):
         open(os.path.join(d, f), "w").write(code)
+        if ext in ("sh", "py"):
+            os.chmod(os.path.join(d, f), 0o755)               # a script: make it runnable
     git("add", d); git("commit", "-m", f"pair {n:03d}: qwen draft — {task[:60]}", "--", d)   # only this lesson
     print(f"\nVerbeter nu:  {os.path.join(d, f'mine.{ext}')}\nKlaar?        ai pair done")
 
