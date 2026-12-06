@@ -24,4 +24,8 @@ Suggestions never move a twig: you decide.
 
     ai fern                  # type a thought, Fern suggests a nest, you decide (enter / n / a nest name)
 
+To let Fern talk back (offline, on this laptop):
+
+    ./setup-talk.sh          # installs Ollama in ~/.local (no sudo), downloads gemma3:4b once
+
 Your twigs live in `fern.json` (not in git: they're yours). The fern grows a frond for every 5 twigs.

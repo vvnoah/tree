@@ -8,11 +8,14 @@ What happens:
   * Fern learns your nests with the Tree (tree.py), using the local meaning model — nothing goes online
   * every thought you type becomes a twig; Fern suggests a nest and you answer:
         enter = yes   n = leave it loose   or type a nest name (new or existing)
+  * if a local chat model runs (Ollama, see setup-talk.sh), Fern first says something back:
+    another meaning or link, and one question. It offers; you decide. No model: Fern just sorts.
   * the fern grows a frond for every 5 twigs
 
 Commands:  /nesten  your nests   /los  place loose twigs one by one   /stop  (or Ctrl-D)
 """
 import os, sys, json, readline  # readline: arrow keys and history while typing
+import urllib.request             # to talk to the local chat model (Ollama) on this laptop
 os.environ.setdefault("HF_HUB_OFFLINE", "1")                 # use the downloaded model, never call home
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
@@ -27,6 +30,15 @@ from tree import Tree, GATE_COST
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "fern.json")
 GREEN, DIM, END = "\033[32m", "\033[2m", "\033[0m"
+TALK_URL = "http://127.0.0.1:11434/api/chat"                 # Ollama, only on this machine
+TALK_MODEL = os.environ.get("FERN_MODEL", "gemma3:4b")
+# How Fern talks: offers, never decides. Meaning stays yours.
+TALK_RULES = (
+    "Je bent Fern, een rustige helper in een notitieboek. De gebruiker schrijft een gedachte. "
+    "Je legt de betekenis niet vast en oordeelt niet. Noem kort één of twee andere betekenissen "
+    "of verbanden die erbij kunnen horen, en stel één open vraag. "
+    "Antwoord in het Nederlands, hoogstens twee korte zinnen."
+)
 torch.manual_seed(0)
 
 
@@ -53,6 +65,26 @@ def save():
 
 def fingerprint(text):
     return torch.tensor(meaning.encode(text, normalize_embeddings=True))
+
+
+def talk(text):
+    """Let the local chat model say something back, word by word. Quiet if it isn't running."""
+    nests = ", ".join(n["name"] for n in data["nests"]) or "nog geen"
+    body = json.dumps({
+        "model": TALK_MODEL, "stream": True,
+        "messages": [{"role": "system", "content": TALK_RULES + f" Bestaande nesten: {nests}."},
+                     {"role": "user", "content": text}],
+    }).encode()
+    req = urllib.request.Request(TALK_URL, body, {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as answer:   # one JSON line per piece of text
+            print(GREEN + "  Fern: " + END, end="", flush=True)
+            for line in answer:
+                piece = json.loads(line)
+                print(piece.get("message", {}).get("content", "").replace("\n", " "), end="", flush=True)
+            print()
+    except OSError:
+        pass                                                 # no Ollama: Fern only sorts, like before
 
 
 def learn():
@@ -96,7 +128,7 @@ class Stop(Exception):
 def place(twig, model):
     """Ask where a twig goes. Returns True if a nest changed (so Fern learns again)."""
     tip = suggest(model, twig["text"])
-    ask = f"  Fern: {tip['name']}? [enter = ja, n = los, of een nestnaam] " if tip else "  Welk nest? [n = los] "
+    ask = f"  Fern: {tip['name']}? [enter = ja, n = los, of een nestnaam] " if tip else "  Welk nest? [typ een naam, nieuw mag; enter of n = los] "
     answer = input(ask).strip()
     if answer.startswith("/"):                               # a command, not a nest name: stop asking
         raise Stop
@@ -142,6 +174,7 @@ while True:
         continue
     twig = {"id": os.urandom(4).hex(), "text": text, "when": now(), "nest": None}
     data["twigs"].append(twig)
+    talk(text)
     try:
         changed = place(twig, model)
     except (Stop, EOFError):                                 # stays a loose twig
