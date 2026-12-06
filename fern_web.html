@@ -55,10 +55,11 @@
   const api = (path, body) => fetch(path + '?k=' + encodeURIComponent(key), body ? {
     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {}).then(r => r.json());
 
+  let waiting = null;                                   // id of the thought still waiting for your choice
   // the list of nests and earlier twigs
   function show(s) {
     $('nests').textContent = s.nests.length ? 'Nesten: ' + s.nests.map(n => `${n.name} (${n.count})`).join(' · ') : 'Nog geen nesten.';
-    $('list').innerHTML = s.twigs.map(t => `<div class="twig"><div class="me">${esc(t.text)}</div>
+    $('list').innerHTML = s.twigs.filter(t => t.id !== waiting).map(t => `<div class="twig"><div class="me">${esc(t.text)}</div>
       <div class="nest">${t.nest ? '→ ' + esc(t.nest) : 'los'}</div></div>`).join('');
   }
 
@@ -77,7 +78,7 @@
       const b = e.target.closest('button'); if (!b) return;
       const nest = b.dataset.new !== undefined ? $('nn').value.trim() : b.dataset.n;
       if (b.dataset.new !== undefined && !nest) return $('nn').focus();
-      $('open').innerHTML = '';
+      $('open').innerHTML = ''; waiting = null;
       show(await api('/api/place', {id: r.id, nest}));
     };
   }
@@ -87,7 +88,7 @@
     const text = $('t').value.trim(); if (!text) return;
     $('t').value = '';
     $('open').innerHTML = `<div class="twig"><div class="me">${esc(text)}</div><p class="wait">Fern denkt na…</p></div>`;
-    try { const r = await api('/api/think', {text}); ask({...r, text}, r.nests); show(r); }
+    try { const r = await api('/api/think', {text}); waiting = r.id; ask({...r, text}, r.nests); show(r); }
     catch { $('open').innerHTML = '<p class="wait">Fern is niet bereikbaar. Draait fern_web.py nog op de laptop?</p>'; }
   };
   $('t').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('f').requestSubmit(); } });
