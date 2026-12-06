@@ -19,3 +19,9 @@ The names are labels on a map, not powers: the shape makes the model visible, no
 
 `example-twigs.json` is made-up thoughts in Birdhouse's format (`twigs` + `nests`); a real export can replace it.
 Suggestions never move a twig: you decide.
+
+## Fern in the terminal
+
+    ai fern                  # type a thought, Fern suggests a nest, you decide (enter / n / a nest name)
+
+Your twigs live in `fern.json` (not in git: they're yours). The fern grows a frond for every 5 twigs.

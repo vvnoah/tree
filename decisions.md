@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Fern as a terminal app, next to claude and codex
+`ai fern`: type a thought, the Tree suggests a nest, I decide. Offline on purpose (HF_HUB_OFFLINE),
+my twigs stay in fern.json outside git. The Tree helps me sort; meaning stays mine.
+
 ## 2026-12-06 — My own meanings: a Woordbord file as input
 Where I lay a word on the board is its meaning (x, y); a twig is the average place of its words.
 No downloaded model: what the Tree knows is exactly what I placed.
