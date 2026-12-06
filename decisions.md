@@ -1,0 +1,11 @@
+# tree — decisions
+
+**Current direction:** learn how a model really works by building a small one in a shape I can
+see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
+
+## 2026-12-06 — Paths flow top to bottom, one pass in order 1…10
+Every path goes from the lower number to the higher, so each sphere just waits for the ones above it.
+Simplest form of message passing; no rounds to tune.
+
+## 2026-12-06 — CPU PyTorch in a project venv
+200 MB instead of ~3 GB for the CUDA build, and no sudo. A model this small trains in seconds on the CPU.
