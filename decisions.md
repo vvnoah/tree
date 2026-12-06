@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Cleanup: Hermes uninstalled, qwen3:4b and qwen-hermes removed (~5 GB)
+Parked and unused. hermestest/ and llamacpp/ stay as the record of what was tried; reinstall with their READMEs.
+Kept: gemma3:4b (Fern) and qwen2.5-coder:7b (ai pair).
+
 ## 2026-12-06 — Local models parked: focus on building apps
 I know the limits (2/6 codetest, tool calls weak on 6 GB) and have the tools (codetest, ai pair, distillation plan).
 Small self-contained pieces may still go through `ai pair`, so the model learns alongside; no more model projects for now.
