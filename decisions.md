@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Local models are not my programmer (yet): codetest says 2 of 6 tasks
+gemma3:4b and qwen2.5-coder:7b both got 6/18 tries right: fine at small clear functions, both missed the real bug
+and the 3-file change. Claude/Codex keep doing the building; a local model is the student for pair programming.
+
 ## 2026-12-06 — Later: dual coding for drawing (sketch + my words)
 Pairs of a drawing and how I describe it teach the link between picture and meaning (fits fcad: draw → walk through).
 Waits for the Samsung Tab S7 (needs a factory reset first); writing and programming come first.
