@@ -1,0 +1,4 @@
+# qwen2.5-coder:7b with the 64k context Hermes Agent requires (Ollama's default is much smaller).
+# Too big for the 6 GB graphics card alone: part runs from RAM, so it is slower. Build: ollama create qwen-hermes -f Modelfile
+FROM qwen2.5-coder:7b
+PARAMETER num_ctx 65536
