@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Local models parked: focus on building apps
+I know the limits (2/6 codetest, tool calls weak on 6 GB) and have the tools (codetest, ai pair, distillation plan).
+Small self-contained pieces may still go through `ai pair`, so the model learns alongside; no more model projects for now.
+
 ## 2026-12-06 — Making my model smarter: context distillation of my workflow, in this order
 1. llama.cpp test (real tool calls, smaller KV cache)  2. gather 50–100 pair lessons  3. first context distillation.
 Teacher with my full context (CLAUDE.md, decisions, code) → student without it learns the same answers: my world in the
