@@ -4,7 +4,7 @@
     ai fern woordbord.json   # work in a file saved from Woordbord (or any Birdhouse-format file)
 
 What happens:
-  * your twigs live in fern.json next to this file (first time: a copy of example-twigs.json)
+  * your twigs live in fern.json next to this file (first time: empty — only your own twigs)
   * Fern learns your nests with the Tree (tree.py), using the local meaning model — nothing goes online
   * every thought you type becomes a twig; Fern suggests a nest and you answer:
         enter = yes   n = leave it loose   or type a nest name (new or existing)
@@ -12,7 +12,7 @@ What happens:
 
 Commands:  /nesten  your nests   /los  place loose twigs one by one   /stop  (or Ctrl-D)
 """
-import os, sys, json, shutil, readline  # readline: arrow keys and history while typing
+import os, sys, json, readline  # readline: arrow keys and history while typing
 os.environ.setdefault("HF_HUB_OFFLINE", "1")                 # use the downloaded model, never call home
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
@@ -39,7 +39,7 @@ def now():
 
 
 if not os.path.exists(FILE):
-    shutil.copy(os.path.join(HERE, "example-twigs.json"), FILE)
+    json.dump({"twigs": [], "nests": []}, open(FILE, "w"))
 data = json.load(open(FILE))
 meaning = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
