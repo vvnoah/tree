@@ -33,6 +33,12 @@ def git(*args):
     subprocess.run(["git", "-C", HERE, *args], check=True, stdout=subprocess.DEVNULL)
 
 
+def push():
+    """Send the lesson to GitHub, so the Werkplaats page shows it. No internet? It goes along next time."""
+    if subprocess.run(["git", "-C", HERE, "push", "-q"], capture_output=True).returncode:
+        print("(nog niet naar GitHub: geen verbinding? volgende keer gaat het mee)")
+
+
 def lessons():
     return [json.loads(l) for l in open(LOG, encoding="utf-8")] if os.path.exists(LOG) else []
 
@@ -74,6 +80,7 @@ def new(task, files):
         if ext in ("sh", "py"):
             os.chmod(os.path.join(d, f), 0o755)               # a script: make it runnable
     git("add", d); git("commit", "-m", f"pair {n:03d}: qwen draft — {task[:60]}", "--", d)   # only this lesson
+    push()
     print(f"\nVerbeter nu:  {os.path.join(d, f'mine.{ext}')}\nKlaar?        ai pair done")
 
 
@@ -93,6 +100,7 @@ def done():
               "draft": a, "mine": b, "changed": a != b}
     open(LOG, "a", encoding="utf-8").write(json.dumps(lesson, ensure_ascii=False) + "\n")
     git("add", d, LOG); git("commit", "-m", f"pair {lesson['dir'][:3]}: my fix" + ("" if a != b else " (accepted as is)"), "--", d, LOG)
+    push()
     # how much did you change? (git's own count of lines removed and added)
     stat = subprocess.run(["git", "-C", HERE, "diff", "--no-index", "--shortstat", os.path.join(d, draft),
                            os.path.join(d, f"mine.{ext}")], capture_output=True, text=True).stdout.strip()
