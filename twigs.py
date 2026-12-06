@@ -3,6 +3,7 @@
     .venv/bin/python twigs.py                    # uses example-twigs.json
     .venv/bin/python twigs.py my-twigs.json      # a real Birdhouse export, same format
     .venv/bin/python twigs.py --letters          # the first try: letters only, to compare
+    .venv/bin/python twigs.py woordbord.json     # your own meanings, from the Woordbord page
 
 How a twig becomes numbers the Tree can take in — two ways:
   meaning (default)  a small pretrained model (all-MiniLM-L6-v2, 88 MB, runs locally) turns a twig
@@ -11,11 +12,13 @@ How a twig becomes numbers the Tree can take in — two ways:
   --letters          cut the text into words and 3-letter pieces, count them in 256 drawers
                      (crc32 checksum picks the drawer). Only knows letters it has seen before:
                      with ~30 twigs that's barely better than guessing — the lesson of the first try
+  woordbord          a file saved from fcad/woordbord: you placed the words yourself, and a twig's
+                     fingerprint is the average place (x, y) of its words on your board
 Kingdom gives one score per nest; the highest score is the suggestion.
 
 A suggestion is only a suggestion: like Fern, it never moves a twig. You tap.
 """
-import json, sys, zlib
+import json, re, sys, zlib
 import torch
 import matplotlib.pyplot as plt
 from tree import Tree, draw_tree, print_paths, GATE_COST
@@ -24,8 +27,12 @@ DRAWERS = 256
 LETTERS = "--letters" in sys.argv
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 torch.manual_seed(0)
+data = json.load(open(args[0] if args else "example-twigs.json"))
+BOARD = data.get("places")                                 # only a Woordbord file has places
 
-if not LETTERS:
+if BOARD:
+    SIZE = 2
+elif not LETTERS:
     from sentence_transformers import SentenceTransformer
     meaning = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")   # downloads once to ~/.cache
     SIZE = 384
@@ -33,7 +40,13 @@ else:
     SIZE = DRAWERS
 
 
+def words(text):                                          # same rule as the Woordbord page
+    return [w for w in re.split(r"[^\w]+", text.lower()) if w in BOARD]
+
+
 def fingerprint(text):
+    if BOARD:
+        return torch.tensor([BOARD[w] for w in words(text)]).mean(0)
     if not LETTERS:
         return torch.tensor(meaning.encode(text, normalize_embeddings=True))
     text = text.lower()
@@ -61,12 +74,13 @@ def suggest(model, text):
     return best, chance[best].item()
 
 
-data = json.load(open(args[0] if args else "example-twigs.json"))
 nests = data["nests"]
+if BOARD:                                                  # a twig with no word on the board has no place yet
+    data["twigs"] = [t for t in data["twigs"] if words(t["text"])]
 index = {n["id"]: i for i, n in enumerate(nests)}
 placed = [t for t in data["twigs"] if t["nest"] in index]
 loose = [t for t in data["twigs"] if not t["nest"]]
-print(f"{'letters' if LETTERS else 'meaning'}: {len(placed)} twigs in {len(nests)} nests, {len(loose)} loose")
+print(f"{'your board' if BOARD else 'letters' if LETTERS else 'meaning'}: {len(placed)} twigs in {len(nests)} nests, {len(loose)} loose")
 
 # Honest check first: hide every 4th placed twig, train on the rest, see if it guesses the hidden ones.
 test = placed[::4]

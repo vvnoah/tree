@@ -15,6 +15,7 @@ The names are labels on a map, not powers: the shape makes the model visible, no
     .venv/bin/pip install sentence-transformers --extra-index-url https://download.pytorch.org/whl/cpu
     .venv/bin/python twigs.py                 # learns the nests in example-twigs.json, suggests for loose twigs
     .venv/bin/python twigs.py --letters       # the first try, letters only, to compare
+    .venv/bin/python twigs.py woordbord.json  # your own meanings, saved from the Woordbord page
 
 `example-twigs.json` is made-up thoughts in Birdhouse's format (`twigs` + `nests`); a real export can replace it.
 Suggestions never move a twig: you decide.
