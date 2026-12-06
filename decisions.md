@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-06 — Twigs enter as meaning, not letters
+Letters only: 3 of 10 hidden twigs right, barely above guessing — 30 twigs can't teach what words mean.
+A small local meaning model (all-MiniLM-L6-v2, 88 MB) first: 6 of 10. The Tree only learns my nests.
+
 ## 2026-12-06 — Paths flow top to bottom, one pass in order 1…10
 Every path goes from the lower number to the higher, so each sphere just waits for the ones above it.
 Simplest form of message passing; no rounds to tune.

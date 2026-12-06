@@ -1,0 +1,302 @@
+{
+ "twigs": [
+  {
+   "id": "bh0",
+   "text": "watch opens straight into capture",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh1",
+   "text": "speak button as big as type button",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh2",
+   "text": "twig count small at the top",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh3",
+   "text": "send then a tick then back to capture",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh4",
+   "text": "sort loose twigs on the phone later",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh5",
+   "text": "lock screen widget like verse of the day",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh6",
+   "text": "never score the user",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh7",
+   "text": "nests list above capture on iphone",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh8",
+   "text": "export twigs as a file",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "bh9",
+   "text": "buttons big enough for gloves",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "bh"
+  },
+  {
+   "id": "pk0",
+   "text": "third person camera behind the player",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk1",
+   "text": "minimap in the corner from the 2d map",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk2",
+   "text": "left thumb walks right thumb looks",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk3",
+   "text": "jump button bottom right",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk4",
+   "text": "grow like early gta top down first",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk5",
+   "text": "first person view later",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk6",
+   "text": "streets from the drawing become roads",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk7",
+   "text": "day card shows the morning",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk8",
+   "text": "camera follows from above",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "pk9",
+   "text": "house walls from freecad",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "pk"
+  },
+  {
+   "id": "fa0",
+   "text": "God is already perfect, I don't have to be",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa1",
+   "text": "a lamp to my feet not a floodlight",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa2",
+   "text": "fame and success are sad ambitions",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa3",
+   "text": "a moral, free man",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa4",
+   "text": "read Jesaja 9 this week",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa5",
+   "text": "pray before starting work",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa6",
+   "text": "humility: trust the hunch then check it",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa7",
+   "text": "gratitude for small steps",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa8",
+   "text": "sunday rest from screens",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "fa9",
+   "text": "the next faithful step",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "fa"
+  },
+  {
+   "id": "ho0",
+   "text": "fix the leaking kitchen tap",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho1",
+   "text": "buy winter gloves",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho2",
+   "text": "vredevorst this morning, scrape the car",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho3",
+   "text": "call the landlord about heating",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho4",
+   "text": "groceries: bread milk eggs",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho5",
+   "text": "clean the bike chain",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho6",
+   "text": "plant bulbs before the frost",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho7",
+   "text": "laundry on saturday",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho8",
+   "text": "new jacket with longer sleeves",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "ho9",
+   "text": "change the smoke alarm battery",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": "ho"
+  },
+  {
+   "id": "lo0",
+   "text": "make the speak button easier to reach",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": null
+  },
+  {
+   "id": "lo1",
+   "text": "rain on the roof while praying",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": null
+  },
+  {
+   "id": "lo2",
+   "text": "second floor in the game house",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": null
+  },
+  {
+   "id": "lo3",
+   "text": "pay the energy bill",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": null
+  },
+  {
+   "id": "lo4",
+   "text": "what if twigs could be spoken on the watch",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": null
+  },
+  {
+   "id": "lo5",
+   "text": "trust instead of control",
+   "when": "2026-12-06T08:00:00Z",
+   "nest": null
+  }
+ ],
+ "nests": [
+  {
+   "id": "bh",
+   "name": "Birdhouse",
+   "when": "2026-12-06T08:00:00Z"
+  },
+  {
+   "id": "pk",
+   "name": "Peukenneuker",
+   "when": "2026-12-06T08:00:00Z"
+  },
+  {
+   "id": "fa",
+   "name": "Faith",
+   "when": "2026-12-06T08:00:00Z"
+  },
+  {
+   "id": "ho",
+   "name": "Home",
+   "when": "2026-12-06T08:00:00Z"
+  }
+ ]
+}

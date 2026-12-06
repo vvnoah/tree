@@ -9,3 +9,12 @@ so the picture shows which paths the model chose to use.
     .venv/bin/python tree.py        # ~10 s, prints progress, writes tree.png
 
 The names are labels on a map, not powers: the shape makes the model visible, not wiser.
+
+## Twigs
+
+    .venv/bin/pip install sentence-transformers --extra-index-url https://download.pytorch.org/whl/cpu
+    .venv/bin/python twigs.py                 # learns the nests in example-twigs.json, suggests for loose twigs
+    .venv/bin/python twigs.py --letters       # the first try, letters only, to compare
+
+`example-twigs.json` is made-up thoughts in Birdhouse's format (`twigs` + `nests`); a real export can replace it.
+Suggestions never move a twig: you decide.
