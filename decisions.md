@@ -3,6 +3,10 @@
 **Current direction:** learn how a model really works by building a small one in a shape I can
 see. First a toy task (two spirals), later Birdhouse twigs in → nest suggestion out (a home-made Fern).
 
+## 2026-12-07 — Fern starts by itself (systemd user service, like Ollama)
+"Fern could not be reached" after a restart: fern_web.py was hand-started and gone. fern-autostart.sh installs
+fern-web.service (starts at login, restarts on a crash). Restart with `systemctl --user restart fern-web`.
+
 ## 2026-12-06 — Cleanup: Hermes uninstalled, qwen3:4b and qwen-hermes removed (~5 GB)
 Parked and unused. hermestest/ and llamacpp/ stay as the record of what was tried; reinstall with their READMEs.
 Kept: gemma3:4b (Fern) and qwen2.5-coder:7b (ai pair).
