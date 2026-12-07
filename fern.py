@@ -85,6 +85,33 @@ def reply(text):
         return                                               # no Ollama: Fern only sorts, like before
 
 
+HANDOVER_RULES = (
+    "You help someone pick up their own note later. "
+    "Give JSON with three keys, in this order: \"language\" (the language the note is written in, "
+    "e.g. Dutch; English loanwords inside it don't count), \"title\" (at most 6 words) and \"handover\" "
+    "(2 to 4 short sentences: what the note is about and a possible next step). Write title and handover "
+    "in that language. Only use what the note says: add no facts, "
+    "no judgement. The meaning stays the writer's; you only offer a draft they will edit."
+)
+
+
+def handover(text):
+    """A suggested title + short handover for one note, in the note's language.
+    Returns {"title", "handover"}, or None if Ollama isn't running. Nothing is stored."""
+    body = json.dumps({
+        "model": TALK_MODEL, "stream": False, "keep_alive": "30m", "format": "json",
+        "messages": [{"role": "system", "content": HANDOVER_RULES},
+                     {"role": "user", "content": text}],
+    }).encode()
+    req = urllib.request.Request(TALK_URL, body, {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as answer:
+            out = json.loads(json.loads(answer.read())["message"]["content"])
+        return {"title": str(out.get("title", "")).strip(), "handover": str(out.get("handover", "")).strip()}
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def talk(text):
     """Print Fern's answer as it comes in (terminal)."""
     first = True

@@ -37,11 +37,20 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", kind + "; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")   # the fcad page may ask; the key still guards it
         self.end_headers()
         self.wfile.write(data)
 
     def allowed(self):
         return parse_qs(urlparse(self.path).query).get("k", [""])[0] == KEY
+
+    def do_OPTIONS(self):                              # the browser asks first before a cross-site POST
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Private-Network", "true")   # Chrome: public page → laptop on Wi-Fi
+        self.end_headers()
 
     def do_GET(self):
         if not self.allowed():
@@ -69,6 +78,13 @@ class Handler(BaseHTTPRequestHandler):
             tip = fern.suggest(model, text)
             return self.send(200, {"id": twig["id"], "fern": "".join(fern.reply(text)).strip(),
                                    "tip": tip["name"] if tip else None, **state()})
+
+        if path == "/api/handover":                    # fcad's Ask Fern: a draft title + handover, nothing stored
+            text = str(ask.get("text", "")).strip()[:4000]
+            if not text:
+                return self.send(400, {"error": "empty note"})
+            out = fern.handover(text)
+            return self.send(200, {**out, "model": fern.TALK_MODEL}) if out else self.send(503, {"error": "no local model (is Ollama running?)"})
 
         if path == "/api/place":                       # you decide: a nest name, or empty = loose
             twig = next((t for t in fern.data["twigs"] if t["id"] == ask.get("id")), None)

@@ -2,3 +2,5 @@
 __pycache__/
 fern.json
 .web-key
+.fern-web.pid
+.fern-web.log
